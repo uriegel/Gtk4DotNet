@@ -58,3 +58,4 @@ Tests/LoadableWebView/bin
 Tests/LoadableWebView/obj
 Tests/OpenGL/bin
 Tests/OpenGL/obj
+CefGtk/build/
