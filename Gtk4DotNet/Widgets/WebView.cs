@@ -132,6 +132,8 @@ public class WebView : Widget
         }
     }
 
+    public void TerminateWebProcess() => TerminateWebProcess(this);
+
     public WebView(Builder builder, string? name = null) : base(builder, name) { }
 
     public WebView(Builder builder, string name, Action<nint> replaceParent)
@@ -205,6 +207,9 @@ public class WebView : Widget
 
     [DllImport(Libs.LibWebKit, EntryPoint = "webkit_web_view_get_settings", CallingConvention = CallingConvention.Cdecl)]
     extern static WebViewSettings GetSettings(WebView webView);
+
+    [DllImport(Libs.LibWebKit, EntryPoint = "webkit_web_view_terminate_web_process", CallingConvention = CallingConvention.Cdecl)]
+    extern static void TerminateWebProcess(WebView webView);
 }
 
 

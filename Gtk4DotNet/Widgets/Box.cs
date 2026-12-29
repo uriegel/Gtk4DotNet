@@ -28,6 +28,12 @@ public class Box : Widget
         return this;
     }
 
+    public Box Remove(Widget widget)
+    {
+        Remove(this, widget);
+        return this;
+    }
+
     public Box SetSpacing(int spacing)
         => this.SideEffect(_ => SetSpacing(this, spacing));
 
@@ -39,6 +45,9 @@ public class Box : Widget
     [DllImport(Libs.LibGtk, EntryPoint = "gtk_box_append", CallingConvention = CallingConvention.Cdecl)]
     extern static void Append(Box box, Widget widget);
 
+    [DllImport(Libs.LibGtk, EntryPoint = "gtk_box_remove", CallingConvention = CallingConvention.Cdecl)]
+    extern static void Remove(Box box, Widget widget);
+    
     [DllImport(Libs.LibGtk, EntryPoint = "gtk_box_get_spacing", CallingConvention = CallingConvention.Cdecl)]
     extern static int GetSpacing(Box box);
 

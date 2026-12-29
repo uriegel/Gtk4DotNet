@@ -23,6 +23,8 @@
     <Project Path="Tests/ToDoList/ToDoList.csproj" />
     <Project Path="Tests/AdwToDoList/AdwToDoList.csproj" />
     <Project Path="Tests/MultipleWindows/MultipleWindows.csproj" />
+    <Project Path="Tests/LoadableWebView/LoadableWebView.csproj" />
+    <Project Path="Tests/OpenGL/OpenGL.csproj" />
     <Project Path="Tests/ColumnViewExtended/ColumnViewExtended.csproj" />
     <Project Path="Tests/Video/Video.csproj" />
   </Folder>

@@ -24,6 +24,11 @@ public class CheckButton : Widget
 
     public CheckButton() : base() { }
 
+    public CheckButton(string label) : base()
+    {
+        
+    }
+
     public CheckButton(Builder builder, string? name = null) : base(builder, name) { }
 
     public CheckButton(Builder builder, string name, Action<nint> replaceParent)

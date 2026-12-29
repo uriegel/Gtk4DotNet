@@ -328,6 +328,32 @@
             "enableStepFiltering": true,
             "console": "internalConsole"
         }, {
+            "name": "Loadable WebView",
+            "type": "coreclr",
+            "request": "launch",
+            "requireExactSource": true, 
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/Tests/LoadableWebView/bin/Debug/net10.0/LoadableWebView.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/Tests/LoadableWebView",
+            "stopAtEntry": false,
+            "justMyCode": false,
+            "enableStepFiltering": true,
+            "console": "internalConsole"
+        }, {
+            "name": "GL Test",
+            "type": "coreclr",
+            "request": "launch",
+            "requireExactSource": true, 
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/Tests/OpenGL/bin/Debug/net10.0/OpenGL.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/Tests/OpenGL",
+            "stopAtEntry": false,
+            "justMyCode": false,
+            "enableStepFiltering": true,
+            "console": "internalConsole"
+        }, {
             "name": "first.cpp",
             "type": "cppdbg",
             "request": "launch",

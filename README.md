@@ -53,8 +53,6 @@ On older/other Linux systems perhaps you have to install one of the following pa
 
 ``` 
 sudo apt install libgtk-4-dev
-sudo apt install libadwaita-1-dev
-sudo apt install libwebkitgtk-6.0-dev
 ```
 
 For example on Linux Mint 22 you only have to install 

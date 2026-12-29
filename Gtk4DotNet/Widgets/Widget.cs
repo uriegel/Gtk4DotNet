@@ -82,6 +82,18 @@ public class Widget : GObject
         set => SetVAlign(this, value);
     }
 
+    public bool HExpand
+    {
+        get => GetHExpand(this);
+        set => SetHExpand(this, value);
+    }
+
+    public bool VExpand
+    {
+        get => GetVExpand(this);
+        set => SetVExpand(this, value);
+    }
+
     public bool Visible
     {
         get => GetVisible(this);
@@ -672,6 +684,18 @@ public class Widget : GObject
 
     [DllImport(Libs.LibGtk, EntryPoint = "gtk_widget_get_valign", CallingConvention = CallingConvention.Cdecl)]
     extern static Align GetVAlign(Widget widget);
+
+    [DllImport(Libs.LibGtk, EntryPoint = "gtk_widget_set_hexpand", CallingConvention = CallingConvention.Cdecl)]
+    extern static void SetHExpand(Widget widget, bool value);
+
+    [DllImport(Libs.LibGtk, EntryPoint = "gtk_widget_set_vexpand", CallingConvention = CallingConvention.Cdecl)]
+    extern static void SetVExpand(Widget widget, bool value);
+
+    [DllImport(Libs.LibGtk, EntryPoint = "gtk_widget_get_hexpand", CallingConvention = CallingConvention.Cdecl)]
+    extern static bool GetHExpand(Widget widget);
+
+    [DllImport(Libs.LibGtk, EntryPoint = "gtk_widget_get_vexpand", CallingConvention = CallingConvention.Cdecl)]
+    extern static bool GetVExpand(Widget widget);
 
     [DllImport(Libs.LibGtk, EntryPoint = "gtk_widget_get_opacity", CallingConvention = CallingConvention.Cdecl)]
     extern static double GetOpacity(Widget widget);
