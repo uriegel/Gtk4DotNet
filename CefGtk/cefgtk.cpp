@@ -172,22 +172,43 @@ int cefgtk_copy_frame(
     int* width,
     int* height)
 {
+    fprintf(stderr, "CopyFrame: entered\n");
+
     if (!g_renderHandler)
         return 0;
 
     std::lock_guard<std::mutex> lock(g_renderHandler->imageMutex_);
 
+    fprintf(stderr, "CopyFrame: lock acquired\n");
+
     if (!g_renderHandler->hasNewFrame_)
+    {
+        fprintf(stderr, "CopyFrame: no new frame\n");
+        return 0;
+    }
+
+    fprintf(stderr, "CopyFrame: frame available\n");
+
+    const int frameWidth = g_renderHandler->imageWidth_;
+    const int frameHeight = g_renderHandler->imageHeight_;
+
+    const size_t required =
+        static_cast<size_t>(frameWidth) *
+        static_cast<size_t>(frameHeight) * 4;
+
+    if (!destination || capacity < required)
         return 0;
 
-    *width = g_renderHandler->imageWidth_;
-    *height = g_renderHandler->imageHeight_;
+    fprintf(stderr, "CopyFrame: dimensions %d x %d\n",
+        frameWidth, frameHeight);
 
-    const int required = *width * *height * 4;
+    fprintf(stderr, "CopyFrame: buffer size %zu\n",
+        g_renderHandler->imageBuffer_.size());
 
-    // Abfrage der benötigten Puffergröße.
-    if (!destination || capacity < required)
-        return required;
+    fprintf(stderr, "CopyFrame: destination %p, capacity %d\n",
+        destination, capacity);
+
+    fprintf(stderr, "CopyFrame: before memcpy\n");        
 
     std::memcpy(
         destination,
@@ -195,9 +216,14 @@ int cefgtk_copy_frame(
         required
     );
 
+    fprintf(stderr, "CopyFrame: after memcpy\n");
+
+    *width = frameWidth;
+    *height = frameHeight;
+
     g_renderHandler->hasNewFrame_ = false;
 
-    return required;
+    return static_cast<int>(required);
 }
 
 __attribute__((visibility("default")))

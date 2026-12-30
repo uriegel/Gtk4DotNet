@@ -55,7 +55,7 @@ app.WithDiagnostics(true);
 app.OnActivate += () =>
 {
     using var window = app.NewWindow();
-    window.Title = "CEF Browser";
+    window.Title = "Hello CEF👍";
 
     uint program = 0;
     uint texture = 0;
@@ -66,14 +66,13 @@ app.OnActivate += () =>
 
     float[] vertices =
     [
-        // Position       // Texture coordinates
-        -1, -1,            0, 0,
-         1, -1,            1, 0,
-         1,  1,            1, 1,
+        -1, -1,  0, 1,
+        1, -1,  1, 1,
+        1,  1,  1, 0,
 
-        -1, -1,            0, 0,
-         1,  1,            1, 1,
-        -1,  1,            0, 1
+        -1, -1,  0, 1,
+        1,  1,  1, 0,
+        -1,  1,  0, 0
     ];
 
     void InitializeGL()
@@ -160,6 +159,7 @@ app.OnActivate += () =>
     }
 
     var glArea = new GLArea();
+    byte[] browserPixels = new byte[browserWidth * browserHeight * 4];
 
     glArea.OnRender((area, context) =>
     {
@@ -210,33 +210,25 @@ app.OnActivate += () =>
 
     Gtk.TimeoutAdd(TimeSpan.FromMilliseconds(16), () =>
     {
-        var frame = CefGtk.CopyFrame(out int width, out int height);
-
-        if (frame == null)
+        if (!CefGtk.CopyFrame(browserPixels, out int width, out int height))
             return true;
 
         if (width != browserWidth || height != browserHeight)
             return true;
 
-        Console.WriteLine("Timer: vor Konvertierung");
-
-        var rgba = new byte[frame.Length];
-
-        for (int i = 0; i < frame.Length; i += 4)
+        for (int i = 0; i < browserPixels.Length; i += 4)
         {
-            rgba[i] = frame[i + 2];
-            rgba[i + 1] = frame[i + 1];
-            rgba[i + 2] = frame[i];
-            rgba[i + 3] = frame[i + 3];
+            byte blue = browserPixels[i];
+
+            browserPixels[i] = browserPixels[i + 2];
+            browserPixels[i + 2] = blue;
         }
 
-        browserPixels = rgba;
-
-        Console.WriteLine("Timer: vor QueueRender");
         glArea.QueueRender();
 
         return true;
     });
+
     window.SetChild(glArea);
     window.SetDefaultSize(browserWidth, browserHeight);
     window.Show();
@@ -246,7 +238,7 @@ app.OnActivate += () =>
     if (!CefGtk.CreateBrowser(
         browserWidth,
         browserHeight,
-        "https://www.google.com"))
+        "http://localhost:8080"))
     {
         Console.WriteLine("Browser creation failed!");
         return;

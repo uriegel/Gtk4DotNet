@@ -54,22 +54,13 @@ public static partial class CefGtk
         out int height)
         => CopyFrameNative(destination, capacity, out width, out height);
 
-    public static byte[]? CopyFrame(out int width, out int height)
+    public static bool CopyFrame(
+        byte[] buffer,
+        out int width,
+        out int height)
     {
         width = 0;
         height = 0;
-
-        // Zunächst Größe des aktuellen Frames ermitteln.
-        int required = CopyFrameNative(
-            nint.Zero,
-            0,
-            out width,
-            out height);
-
-        if (required <= 0)
-            return null;
-
-        byte[] buffer = new byte[required];
 
         unsafe
         {
@@ -81,14 +72,11 @@ public static partial class CefGtk
                     out width,
                     out height);
 
-                if (copied != required)
-                    return null;
+                return copied > 0;
             }
         }
-
-        return buffer;
-    }        
-
+    }
+ 
     public static void Shutdown() => ShutdownNative();
 
     [LibraryImport("cefgtk", EntryPoint = "cefgtk_initialize")]
