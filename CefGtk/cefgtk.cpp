@@ -32,6 +32,16 @@ public:
         int width,
         int height) override
     {
+        static int paintCount = 0;
+
+        if (++paintCount <= 10)
+        {
+            fprintf(stderr,
+                "CEF OnPaint: %d x %d, type=%d\n",
+                width, height, type);
+        }
+
+
         if (type != PET_VIEW)
             return;
 
@@ -118,12 +128,20 @@ bool cefgtk_initialize(int argc, char** argv)
     settings.multi_threaded_message_loop = true;
     settings.windowless_rendering_enabled = true;
 
-    return CefInitialize(
+    fprintf(stderr, "Before CefInitialize\n");
+    fflush(stderr);
+
+    bool result = CefInitialize(
         main_args,
         settings,
         nullptr,
         nullptr
     );
+
+    fprintf(stderr, "After CefInitialize: %d\n", result);
+    fflush(stderr);
+
+    return result;
 }
 
 __attribute__((visibility("default")))
