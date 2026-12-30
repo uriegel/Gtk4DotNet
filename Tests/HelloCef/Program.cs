@@ -47,6 +47,8 @@ if (!CefGtk.Initialize())
 
 Console.WriteLine("CEF initialized successfully.");
 
+object frameLock = new();
+
 var app = new Application("de.uriegel.gtk4dotnet");
 app.WithDiagnostics(true);
 
@@ -164,6 +166,8 @@ app.OnActivate += () =>
         if (!initialized)
             InitializeGL();
 
+        Console.WriteLine("Render: nach TexSubImage2D");
+
         // Hintergrund löschen
         GL.ClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         GL.Clear(GL.ColorBufferBit);
@@ -199,9 +203,40 @@ app.OnActivate += () =>
 
         GL.DrawArrays(GL.Triangles, 0, 6);
 
+        Console.WriteLine("Render: Ende");
+
         return true;
     });
 
+    Gtk.TimeoutAdd(TimeSpan.FromMilliseconds(16), () =>
+    {
+        var frame = CefGtk.CopyFrame(out int width, out int height);
+
+        if (frame == null)
+            return true;
+
+        if (width != browserWidth || height != browserHeight)
+            return true;
+
+        Console.WriteLine("Timer: vor Konvertierung");
+
+        var rgba = new byte[frame.Length];
+
+        for (int i = 0; i < frame.Length; i += 4)
+        {
+            rgba[i] = frame[i + 2];
+            rgba[i + 1] = frame[i + 1];
+            rgba[i + 2] = frame[i];
+            rgba[i + 3] = frame[i + 3];
+        }
+
+        browserPixels = rgba;
+
+        Console.WriteLine("Timer: vor QueueRender");
+        glArea.QueueRender();
+
+        return true;
+    });
     window.SetChild(glArea);
     window.SetDefaultSize(browserWidth, browserHeight);
     window.Show();

@@ -101,6 +101,26 @@ public static class Gtk
         }
     }
 
+    public static void TimeoutAdd(TimeSpan interval, Func<bool>? onTick)
+    {
+        var key = GtkDelegates.Instance.GetKey("TimeoutAdd");
+        OnePointerBoolRetDelegate? tickFunction = _ =>
+        {
+            var ret = onTick?.Invoke();
+            if (ret == false)
+            {
+                tickFunction = null;
+                onTick = null;
+                GtkDelegates.Instance.Remove(key.Key);
+            }
+            return ret == true;
+        };
+        GtkDelegates.Instance.Add(key, tickFunction);
+        var delegat = tickFunction as Delegate;
+        var funcPtr = Marshal.GetFunctionPointerForDelegate(delegat);
+        TimeoutAdd((uint)interval.TotalMilliseconds, funcPtr, 0);
+    }
+
     public static bool GObjectTracing
     {
         get;
@@ -245,6 +265,9 @@ public static class Gtk
 
     [DllImport(Libs.LibGtk, EntryPoint = "gtk_get_micro_version", CallingConvention = CallingConvention.Cdecl)]
     extern static int GetMicroVersion();
+
+    [DllImport(Libs.LibGtk, EntryPoint = "g_timeout_add")]
+    extern static uint TimeoutAdd(uint interval, nint func, nint data);
 
     static int mainThreadId;
 }
