@@ -59,3 +59,5 @@ Tests/LoadableWebView/obj
 Tests/OpenGL/bin
 Tests/OpenGL/obj
 CefGtk/build/
+Tests/HelloCef/bin
+Tests/HelloCef/obj

@@ -354,6 +354,23 @@
             "enableStepFiltering": true,
             "console": "internalConsole"
         }, {
+            "name": "Hello Cef",
+            "type": "coreclr",
+            "request": "launch",
+            "requireExactSource": true, 
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/Tests/HelloCef/bin/Debug/net10.0/HelloCef.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/Tests/HelloCef",
+            "stopAtEntry": false,
+            "justMyCode": false,
+            "enableStepFiltering": true,
+            "console": "integratedTerminal",
+            "env": {
+                "CEF_ROOT": "/home/uwe/Downloads/cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linux64",
+                "LD_LIBRARY_PATH": "/mnt/Home/Projekte/Gtk4DotNet/CefGtk/build:/home/uwe/Downloads/cef_binary_158.0.7+g8900448+chromium-158.0.8127.108_linux64/Release:${env:LD_LIBRARY_PATH}"
+            }
+        }, {
             "name": "first.cpp",
             "type": "cppdbg",
             "request": "launch",
