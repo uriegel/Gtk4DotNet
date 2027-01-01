@@ -257,12 +257,12 @@ public class Widget : GObject
             void OnChanged(object? sender, PropertyChangedEventArgs e)
             {
                 if (!inChange && e.PropertyName == property)
-                    Gtk.BeginInvoke(200, () =>
-                    {
-                        if (!delegates.ContainsKey(targetProperty))
-                            return;
+                    //Gtk.BeginInvoke(200, () =>
+                    //{
+//                        if (!delegates.ContainsKey(targetProperty))
+  //                          return;
                         SetProperty(targetProperty, GetValue());
-                    });
+    //                });
             }
 
             object? GetValue()
